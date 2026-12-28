@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate | Nelius Maina</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #0a0f1c;
+            --navy-soft: #11192b;
+            --neon-cyan: #00e5ff;
+            --neon-green: #00ff88;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --bg-page: #070b14;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #0f1e3a, var(--bg-page));
+            min-height: 100vh;
+            padding: 95px 20px 90px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--white);
+        }
+
+        /* === BACK TO PORTFOLIO BUTTON === */
+        .back-btn {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .back-btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.45);
+        }
+
+        /* === TOP CONTROL BAR === */
+        .control-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .ctrl-btn:hover, .ctrl-btn.active {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+            border-color: var(--neon-cyan);
+        }
+
+        .ctrl-btn.pdf-btn {
+            background: var(--neon-green);
+            color: #000;
+            border-color: var(--neon-green);
+        }
+        .ctrl-btn.pdf-btn:hover {
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* === SHARED WRAPPER === */
+        .cert-wrapper {
+            width: 100%;
+            max-width: 980px;
+            background: var(--white);
+            color: var(--text-dark);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .cert-layout { display: none; }
+        .cert-layout.active-layout { display: block; }
+
+        /* =====================================================
+           LAYOUT 1: CLASSIC FORMAL
+           ===================================================== */
+        .classic-container {
+            background: #ffffff;
+            padding: 45px;
+        }
+
+        .classic-inner {
+            border: 8px solid var(--navy);
+            padding: 50px 45px;
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .classic-inner::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 2px solid var(--neon-cyan);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 17rem;
+            color: rgba(10, 15, 28, 0.035);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .classic-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cert-icon {
+            font-size: 3.2rem;
+            color: var(--neon-cyan);
+            margin-bottom: 16px;
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+        }
+
+        .cert-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            color: var(--navy);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .cert-subtitle {
+            font-size: 0.98rem;
+            color: #555;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .cert-text { font-size: 1rem; color: #374151; margin-bottom: 8px; }
+
+        .cert-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--navy);
+            margin: 12px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--neon-cyan);
+            display: inline-block;
+        }
+
+        .cert-description {
+            font-size: 1.04rem;
+            color: #4b5563;
+            line-height: 1.75;
+            max-width: 680px;
+            margin: 0 auto 36px auto;
+        }
+
+        .cert-meta {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            color: #0b4f6c;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .cert-meta span {
+            background: #ecfeff;
+            border: 1px solid #a5f3fc;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 15px;
+            padding: 0 35px;
+            gap: 25px;
+        }
+
+        .sig-box { text-align: center; width: 220px; }
+        .sig-line { width: 100%; height: 2px; background-color: #333; margin-bottom: 10px; }
+        .sig-name { font-weight: 700; color: var(--navy); font-size: 1rem; }
+        .sig-title { font-size: 0.82rem; color: #777; }
+
+        /* =====================================================
+           LAYOUT 2: MODERN EXECUTIVE
+           ===================================================== */
+        .modern-container { background: #ffffff; }
+
+        .modern-header {
+            background: linear-gradient(135deg, #0a0f1c 0%, #11192b 100%);
+            color: var(--white);
+            padding: 32px 45px;
+            border-bottom: 5px solid var(--neon-cyan);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .modern-brand { display: flex; align-items: center; gap: 15px; }
+
+        .modern-badge-icon {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: rgba(0, 229, 255, 0.12);
+            border: 2px solid var(--neon-cyan);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.5rem; color: var(--neon-cyan);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+        }
+
+        .modern-brand h2 {
+            font-size: 1.45rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .modern-brand p {
+            font-size: 0.78rem;
+            color: var(--neon-green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .modern-id { font-size: 0.8rem; color: #d1d5db; text-align: right; }
+        .modern-id strong { color: var(--neon-cyan); display: block; font-size: 0.9rem; }
+
+        .modern-body { padding: 45px; text-align: center; }
+
+        .modern-body h1 {
+            font-size: 2.3rem;
+            color: var(--navy);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .modern-body .modern-sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+
+        .modern-body .cert-name { border-bottom: 3px solid var(--neon-cyan); }
+        .modern-body .cert-description { margin-bottom: 32px; }
+
+        .modern-seal-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .modern-seal {
+            width: 95px; height: 95px; border-radius: 50%;
+            border: 3px double var(--neon-cyan);
+            background: rgba(0, 229, 255, 0.06);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: var(--navy);
+            font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+        .modern-seal i { color: #00a8c6; font-size: 1.4rem; margin-bottom: 4px; }
+
+        /* =====================================================
+           PRINT / PDF SETTINGS
+           ===================================================== */
+        @media print {
+            @page { size: A4 landscape; margin: 0; }
+            body {
+                background: #ffffff !important; padding: 0 !important; margin: 0 !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            .control-bar, .back-btn { display: none !important; }
+            .cert-wrapper {
+                box-shadow: none !important; border-radius: 0 !important;
+                max-width: 100% !important; width: 100% !important; border: none !important;
+            }
+        }
+
+        /* === MOBILE === */
+        @media (max-width: 768px) {
+            .classic-container { padding: 18px; }
+            .classic-inner { padding: 30px 18px; }
+            .cert-title, .modern-body h1 { font-size: 1.6rem; }
+            .cert-name { font-size: 1.8rem; }
+            .signatures { flex-direction: column; gap: 30px; align-items: center; padding: 0; }
+            .modern-header, .modern-body { padding: 26px 20px; }
+            .modern-id { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACK TO PORTFOLIO -->
+    <a href="return.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+
+    <!-- TOP CONTROL BAR -->
+    <div class="control-bar">
+        <button class="ctrl-btn active" id="btnClassic" onclick="setCertLayout('classic')">
+            <i class="fas fa-scroll"></i> Layout 1: Classic Formal
+        </button>
+        <button class="ctrl-btn" id="btnModern" onclick="setCertLayout('modern')">
+            <i class="fas fa-award"></i> Layout 2: Modern Executive
+        </button>
+        <button class="ctrl-btn pdf-btn" onclick="window.print()">
+            <i class="fas fa-file-pdf"></i> Save as PDF
+        </button>
+    </div>
+
+    <div class="cert-wrapper">
+
+        <!-- =====================================================
+             LAYOUT 1: CLASSIC FORMAL
+             ===================================================== -->
+        <div id="layout-classic" class="cert-layout active-layout">
+            <div class="classic-container">
+                <div class="classic-inner">
+                    <i class="fas fa-laptop-code watermark"></i>
+
+                    <div class="classic-content">
+                        <i class="fas fa-award cert-icon"></i>
+
+                        <h1 class="cert-title">Certificate of Achievement</h1>
+                        <p class="cert-subtitle">Information Technology Competence</p>
+
+                        <p class="cert-text">This is to certify that</p>
+                        <h2 class="cert-name">Nelius Maina</h2>
+
+                        <p class="cert-description">
+                            Is a dedicated Information Technology student at The Nairobi National Polytechnic, having demonstrated strong competence in web development, Python programming, database management, networking fundamentals, and IT troubleshooting.
+                        </p>
+
+                        <div class="cert-meta">
+                            <span><i class="fas fa-university"></i> The Nairobi National Polytechnic</span>
+                            <span><i class="fas fa-code"></i> Information Technology</span>
+                            <span><i class="fas fa-id-card"></i> Ref: NM-IT-2026</span>
+                        </div>
+
+                        <div class="signatures">
+                            <div class="sig-box">
+                                <div class="sig-line"></div>
+                                <p class="sig-name">Head of Department</p>
+                                <p class="sig-title">The Nairobi National Polytechnic</p>
+                            </div>
+                            <div class="sig-box">
+                                <div class="sig-line"></div>
+                                <p class="sig-name">Project Supervisor</p>
+                                <p class="sig-title">IT Department</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             LAYOUT 2: MODERN EXECUTIVE
+             ===================================================== -->
+        <div id="layout-modern" class="cert-layout">
+            <div class="modern-container">
+                <header class="modern-header">
+                    <div class="modern-brand">
+                        <div class="modern-badge-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <h2>Certificate of Achievement</h2>
+                            <p>Information Technology Competence</p>
+                        </div>
+                    </div>
+                    <div class="modern-id">
+                        Certificate ID
+                        <strong>NM-IT-2026</strong>
+                    </div>
+                </header>
+
+                <div class="modern-body">
+                    <h1>Nelius Maina</h1>
+                    <p class="modern-sub">IT Student &amp; Developer</p>
+
+                    <p class="cert-text">This is to certify that</p>
+
+                    <p class="cert-description">
+                        Has demonstrated practical skills in web development (HTML, CSS, JavaScript), Python programming, SQL databases, networking basics, and technical problem-solving while studying Information Technology at The Nairobi National Polytechnic.
+                    </p>
+
+                    <div class="cert-meta">
+                        <span><i class="fas fa-university"></i> The Nairobi National Polytechnic</span>
+                        <span><i class="fas fa-code"></i> IT &amp; Software Development</span>
+                        <span><i class="fas fa-check-circle"></i> Verified Student</span>
+                    </div>
+
+                    <div class="modern-seal-row">
+                        <div class="sig-box">
+                            <div class="sig-line"></div>
+                            <p class="sig-name">Head of Department</p>
+                            <p class="sig-title">The Nairobi National Polytechnic</p>
+                        </div>
+
+                        <div class="modern-seal">
+                            <i class="fas fa-award"></i>
+                            <span>Official<br>Seal</span>
+                        </div>
+
+                        <div class="sig-box">
+                            <div class="sig-line"></div>
+                            <p class="sig-name">Project Supervisor</p>
+                            <p class="sig-title">IT Department</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LAYOUT SWITCHER SCRIPT -->
+    <script>
+        function setCertLayout(type) {
+            const classic = document.getElementById('layout-classic');
+            const modern = document.getElementById('layout-modern');
+            const btnClassic = document.getElementById('btnClassic');
+            const btnModern = document.getElementById('btnModern');
+
+            if (type === 'classic') {
+                classic.classList.add('active-layout');
+                modern.classList.remove('active-layout');
+                btnClassic.classList.add('active');
+                btnModern.classList.remove('active');
+            } else {
+                modern.classList.add('active-layout');
+                classic.classList.remove('active-layout');
+                btnModern.classList.add('active');
+                btnClassic.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

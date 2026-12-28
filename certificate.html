@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications | Nelius Maina</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0f1c;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --neon-cyan: #00e5ff;
+            --neon-green: #00ff88;
+            --card-bg: #11192b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--neon-cyan); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
+
+        nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
+        nav a.active, nav a:hover { color: var(--neon-cyan); }
+
+        /* === CERTIFICATIONS SECTION === */
+        .certs-section {
+            padding: 30px 8% 80px 8%;
+            flex: 1;
+            max-width: 1250px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.22);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 1.05rem;
+        }
+
+        /* === MAIN FEATURED CREDENTIAL === */
+        .main-credential {
+            background: linear-gradient(135deg, rgba(17, 25, 43, 0.96) 0%, rgba(10, 15, 28, 0.98) 100%);
+            border: 2px solid rgba(0, 229, 255, 0.35);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.12);
+            border-radius: 22px;
+            padding: 36px 40px;
+            margin-bottom: 45px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .cred-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.12);
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .main-credential h3 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .main-credential h3 span { color: var(--neon-cyan); }
+
+        .main-credential p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .cred-meta-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(10, 15, 28, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .cred-meta-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #d1d5db;
+        }
+
+        .cred-meta-list li i {
+            color: var(--neon-green);
+            width: 18px;
+            text-align: center;
+        }
+
+        /* === CERTIFICATIONS GRID === */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+            margin-bottom: 45px;
+        }
+
+        .cert-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            opacity: 0;
+            animation: cardFadeUp 0.65s ease forwards;
+        }
+
+        .cert-card:nth-child(1) { animation-delay: 0.08s; }
+        .cert-card:nth-child(2) { animation-delay: 0.18s; }
+        .cert-card:nth-child(3) { animation-delay: 0.28s; }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+            opacity: 0.45;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 229, 255, 0.55);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 229, 255, 0.18);
+        }
+
+        .cert-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .cert-icon {
+            width: 52px; height: 52px;
+            border-radius: 13px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--neon-cyan);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.35rem;
+        }
+
+        .cert-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .cert-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .cert-issuer {
+            color: var(--neon-cyan);
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .cert-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .cert-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .cert-tags span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .cert-verify-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cert-verify-note i {
+            color: var(--neon-cyan);
+        }
+
+        /* === CTA === */
+        .certs-cta {
+            background: linear-gradient(135deg, #11192b 0%, #0a0f1c 100%);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .certs-cta h3 { color: var(--neon-cyan); font-size: 1.3rem; margin-bottom: 5px; }
+        .certs-cta p { color: var(--text-muted); font-size: 0.92rem; }
+        .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn-cert {
+            background: transparent;
+            color: var(--neon-green);
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: 2px solid var(--neon-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-cert:hover { background: var(--neon-green); color: #000; box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); transform: translateY(-2px); }
+
+        .btn-cv {
+            background: var(--neon-cyan);
+            color: #000;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: 0.3s;
+        }
+        .btn-cv:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4); }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background: #060a14;
+            border-top: 2px solid rgba(0, 229, 255, 0.22);
+            padding: 45px 8% 25px 8%;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; max-width: 1200px; margin: 0 auto 35px auto; }
+        .footer-brand h3 { font-size: 1.4rem; font-weight: 800; color: var(--neon-cyan); margin-bottom: 10px; }
+        .footer-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 320px; }
+        .footer-col h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); margin-bottom: 15px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--neon-cyan); padding-left: 5px; }
+
+        .footer-socials { display: flex; gap: 12px; margin-top: 14px; }
+        .footer-socials a { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0, 229, 255, 0.45); color: var(--neon-cyan); text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        .footer-socials a:hover { background-color: var(--neon-cyan); color: #000; box-shadow: 0 0 12px var(--neon-cyan); transform: translateY(-2px); }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); max-width: 1200px; margin: 0 auto; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+            nav { position: absolute; top: 82px; left: -100%; flex-direction: column; background-color: #11192b; width: 100%; text-align: center; padding: 20px 0; gap: 20px; transition: 0.4s ease; box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 99; }
+            nav.active { left: 0; }
+            .main-credential { grid-template-columns: 1fr; padding: 28px 22px; }
+            .section-title { font-size: 2rem; }
+            .certs-section { padding: 20px 5% 50px 5%; }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Nelius<span>.</span></a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="services.html">Services</a>
+            <a href="certifications.html" class="active">Certifications</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section class="certs-section">
+        <h2 class="section-title">Certifications &amp; Education</h2>
+        <p class="section-subtitle">Academic credentials and technical certifications earned by Nelius Maina.</p>
+
+        <!-- MAIN FEATURED CREDENTIAL -->
+        <div class="main-credential">
+            <div>
+                <div class="cred-badge">
+                    <i class="fas fa-graduation-cap"></i> Primary Qualification
+                </div>
+                <h3>Information Technology — <span>The Nairobi National Polytechnic</span></h3>
+                <p>
+                    Currently pursuing higher education in Information Technology at The Nairobi National Polytechnic, focusing on software development, networking, databases, and practical IT support.
+                </p>
+                <p>
+                    Built on strong foundations from Gathera Secondary School (KCSE) and Gathera Primary School (KCPE).
+                </p>
+            </div>
+
+            <ul class="cred-meta-list">
+                <li><i class="fas fa-university"></i> <strong>Institution:</strong> The Nairobi National Polytechnic</li>
+                <li><i class="fas fa-laptop-code"></i> <strong>Program:</strong> Information Technology (IT)</li>
+                <li><i class="fas fa-school"></i> <strong>Secondary:</strong> Gathera Secondary School (KCSE)</li>
+                <li><i class="fas fa-book"></i> <strong>Primary:</strong> Gathera Primary School (KCPE)</li>
+            </ul>
+        </div>
+
+        <!-- IT CERTIFICATIONS GRID -->
+        <div class="certs-grid">
+
+            <div class="cert-card">
+                <div>
+                    <div class="cert-top">
+                        <div class="cert-icon"><i class="fas fa-code"></i></div>
+                        <span class="cert-year">2025</span>
+                    </div>
+                    <h3>Web Development Fundamentals</h3>
+                    <p class="cert-issuer">Responsive Frontend &amp; Layouts</p>
+                    <p>Demonstrates practical competence in building responsive websites using modern HTML5, CSS3, and JavaScript.</p>
+                    <div class="cert-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+                <div class="cert-verify-note">
+                    <i class="fas fa-certificate"></i> Certificate viewable upon request
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div>
+                    <div class="cert-top">
+                        <div class="cert-icon"><i class="fab fa-python"></i></div>
+                        <span class="cert-year">2025</span>
+                    </div>
+                    <h3>Python Programming Essentials</h3>
+                    <p class="cert-issuer">Scripting &amp; Automation</p>
+                    <p>Covers core Python syntax, functions, file handling, and building small practical desktop/web scripts.</p>
+                    <div class="cert-tags">
+                        <span>Python 3</span>
+                        <span>Scripting</span>
+                        <span>Problem Solving</span>
+                    </div>
+                </div>
+                <div class="cert-verify-note">
+                    <i class="fas fa-certificate"></i> Certificate viewable upon request
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div>
+                    <div class="cert-top">
+                        <div class="cert-icon"><i class="fas fa-network-wired"></i></div>
+                        <span class="cert-year">2025</span>
+                    </div>
+                    <h3>Networking Basics &amp; Packet Tracer</h3>
+                    <p class="cert-issuer">LAN Setup &amp; Troubleshooting</p>
+                    <p>Practical training in IP addressing, router/switch configuration, and network diagnostics using Cisco Packet Tracer.</p>
+                    <div class="cert-tags">
+                        <span>TCP/IP</span>
+                        <span>LAN</span>
+                        <span>Packet Tracer</span>
+                    </div>
+                </div>
+                <div class="cert-verify-note">
+                    <i class="fas fa-certificate"></i> Certificate viewable upon request
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="certs-cta">
+            <div>
+                <h3>Need a printable certificate or full CV?</h3>
+                <p>Open the formal printable certificate or view/download the full CV.</p>
+            </div>
+            <div class="cta-buttons">
+                <a href="certificate.html" class="btn-cert">
+                    <i class="fas fa-award"></i> Printable Certificate
+                </a>
+                <a href="cv.html" class="btn-cv">View CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Nelius Maina.</h3>
+                <p>IT Student at The Nairobi National Polytechnic focused on clean code, modern web experiences, and practical technology solutions.</p>
+                <div class="footer-socials">
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/254112077526" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:Neliusmaina59@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nelius Maina. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

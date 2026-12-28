@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Philosophy | Nelius Maina</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0f1c;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --neon-cyan: #00e5ff;
+            --neon-green: #00ff88;
+            --card-bg: #11192b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--neon-cyan); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
+
+        nav { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.82rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
+        nav a.active, nav a:hover { color: var(--neon-cyan); }
+
+        /* === CODING PHILOSOPHY SECTION === */
+        .philosophy-section {
+            padding: 30px 8% 80px 8%;
+            flex: 1;
+            max-width: 1250px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.22);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-size: 1.05rem;
+        }
+
+        /* === TERMINAL QUOTE BANNER === */
+        .terminal-banner {
+            background: #060a14;
+            border: 2px solid rgba(0, 229, 255, 0.35);
+            border-radius: 18px;
+            margin-bottom: 50px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(0, 229, 255, 0.12);
+        }
+
+        .terminal-top {
+            background: #11192b;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .terminal-dots span {
+            width: 11px; height: 11px; border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .terminal-body {
+            padding: 32px 28px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+        }
+
+        .prompt { color: var(--neon-green); }
+        .comment { color: #64748b; }
+        .keyword { color: var(--neon-cyan); }
+
+        /* === PILLARS GRID === */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 26px;
+            margin-bottom: 50px;
+        }
+
+        .pillar-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 30px 26px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            opacity: 0;
+            animation: cardFadeUp 0.65s ease forwards;
+        }
+
+        .pillar-card:nth-child(1) { animation-delay: 0.08s; }
+        .pillar-card:nth-child(2) { animation-delay: 0.18s; }
+        .pillar-card:nth-child(3) { animation-delay: 0.28s; }
+        .pillar-card:nth-child(4) { animation-delay: 0.38s; }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+            opacity: 0.45;
+            transition: opacity 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 229, 255, 0.55);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 229, 255, 0.18);
+        }
+        .pillar-card:hover::before { opacity: 1; }
+
+        .pillar-icon {
+            width: 54px; height: 54px;
+            border-radius: 14px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--neon-cyan);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            transition: 0.3s ease;
+        }
+
+        .pillar-card:hover .pillar-icon {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .pillar-card h3 { font-size: 1.2rem; margin-bottom: 12px; }
+        .pillar-card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.68; }
+
+        /* === WORKFLOW BOX === */
+        .workflow-box {
+            background: linear-gradient(135deg, #11192b 0%, #0a0f1c 100%);
+            border: 1px solid rgba(0, 255, 136, 0.22);
+            border-radius: 20px;
+            padding: 38px;
+            margin-bottom: 50px;
+        }
+
+        .workflow-box h3 {
+            font-size: 1.35rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workflow-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .workflow-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #d1d5db;
+            font-size: 0.93rem;
+            line-height: 1.55;
+        }
+
+        .workflow-list li i {
+            color: var(--neon-cyan);
+            margin-top: 4px;
+        }
+
+        /* === CTA === */
+        .coding-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(17, 25, 43, 0.78);
+            border: 1px solid rgba(0, 229, 255, 0.22);
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .coding-cta h3 { color: var(--neon-cyan); font-size: 1.3rem; margin-bottom: 5px; }
+        .coding-cta p { color: var(--text-muted); font-size: 0.92rem; }
+        .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--neon-green);
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: 2px solid var(--neon-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-outline:hover { background: var(--neon-green); color: #000; box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); transform: translateY(-2px); }
+
+        .btn-primary {
+            background: var(--neon-cyan);
+            color: #000;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4); }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background: #060a14;
+            border-top: 2px solid rgba(0, 229, 255, 0.22);
+            padding: 45px 8% 25px 8%;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; max-width: 1200px; margin: 0 auto 35px auto; }
+        .footer-brand h3 { font-size: 1.4rem; font-weight: 800; color: var(--neon-cyan); margin-bottom: 10px; }
+        .footer-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 320px; }
+        .footer-col h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); margin-bottom: 15px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--neon-cyan); padding-left: 5px; }
+
+        .footer-socials { display: flex; gap: 12px; margin-top: 14px; }
+        .footer-socials a { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0, 229, 255, 0.45); color: var(--neon-cyan); text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        .footer-socials a:hover { background-color: var(--neon-cyan); color: #000; box-shadow: 0 0 12px var(--neon-cyan); transform: translateY(-2px); }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); max-width: 1200px; margin: 0 auto; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+            nav { position: absolute; top: 82px; left: -100%; flex-direction: column; background-color: #11192b; width: 100%; text-align: center; padding: 20px 0; gap: 20px; transition: 0.4s ease; box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 99; }
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .philosophy-section { padding: 20px 5% 50px 5%; }
+            .workflow-box { padding: 26px 20px; }
+            .terminal-body { padding: 22px 18px; font-size: 0.86rem; }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Nelius<span>.</span></a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="services.html">Services</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- CODING PHILOSOPHY SECTION -->
+    <section class="philosophy-section">
+        <h2 class="section-title">Coding Philosophy &amp; Lab Work</h2>
+        <p class="section-subtitle">How I approach software development, troubleshooting, and continuous learning in IT.</p>
+
+        <!-- Terminal Quote Banner -->
+        <div class="terminal-banner">
+            <div class="terminal-top">
+                <div class="terminal-dots">
+                    <span class="dot-red"></span>
+                    <span class="dot-yellow"></span>
+                    <span class="dot-green"></span>
+                </div>
+                <div class="terminal-title">nelius@dev ~ philosophy.sh</div>
+            </div>
+            <div class="terminal-body">
+                <div><span class="prompt">nelius@dev:~$</span> cat philosophy.txt</div>
+                <div><span class="comment">// while(alive) { learn(); build(); debug(); repeat(); }</span></div>
+                <div><span class="keyword">const</span> mindset = <span class="prompt">"Write clean code, solve real problems, never stop learning."</span>;</div>
+            </div>
+        </div>
+
+        <!-- 4 Core Pillars -->
+        <div class="pillars-grid">
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-broom"></i></div>
+                <h3>Clean &amp; Readable Code</h3>
+                <p>
+                    I believe good code should be easy to read, maintain, and improve. I focus on clear structure, meaningful names, and simple solutions instead of unnecessary complexity.
+                </p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Problem-First Thinking</h3>
+                <p>
+                    Before writing a single line of code, I break down the real problem. Whether it's a database task or a network issue, I diagnose first, then build the right tool.
+                </p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Continuous Learning</h3>
+                <p>
+                    Technology changes fast. As an IT student, I constantly explore new tools, frameworks, and best practices to strengthen my web, Python, and networking skills.
+                </p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-users-gear"></i></div>
+                <h3>Teamwork &amp; Documentation</h3>
+                <p>
+                    Great projects need clear communication. I document my work, use Git/GitHub for version control, and collaborate well with classmates and mentors.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Workflow Box -->
+        <div class="workflow-box">
+            <h3><i class="fas fa-terminal"></i> My Lab &amp; Development Workflow</h3>
+            <ul class="workflow-list">
+                <li><i class="fas fa-check-circle"></i> Plan requirements and sketch simple wireframes or database tables before coding.</li>
+                <li><i class="fas fa-check-circle"></i> Use VS Code, Git, and GitHub for clean version control and project tracking.</li>
+                <li><i class="fas fa-check-circle"></i> Test edge cases and debug systematically rather than guessing.</li>
+                <li><i class="fas fa-check-circle"></i> Keep responsive design (mobile + desktop) in mind from the start.</li>
+                <li><i class="fas fa-check-circle"></i> Use Cisco Packet Tracer and networking labs to simulate real IT setups.</li>
+                <li><i class="fas fa-check-circle"></i> Document code and project steps clearly for future maintenance.</li>
+            </ul>
+        </div>
+
+        <!-- CTA -->
+        <div class="coding-cta">
+            <div>
+                <h3>Want to see what I've built with this mindset?</h3>
+                <p>Explore my IT projects or reach out directly to discuss collaborations and internships.</p>
+            </div>
+            <div class="cta-buttons">
+                <a href="projects.html" class="btn-outline"><i class="fas fa-code"></i> View Projects</a>
+                <a href="contact.html" class="btn-primary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Nelius Maina.</h3>
+                <p>IT Student at The Nairobi National Polytechnic focused on clean code, modern web experiences, and practical technology solutions.</p>
+                <div class="footer-socials">
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/254112077526" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:Neliusmaina59@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nelius Maina. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

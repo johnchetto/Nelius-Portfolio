@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV | Nelius Maina</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #0a0f1c;
+            --navy-soft: #11192b;
+            --neon-cyan: #00e5ff;
+            --neon-green: #00ff88;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --white: #ffffff;
+            --bg-page: #070b14;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #0f1e3a, var(--bg-page));
+            min-height: 100vh;
+            padding: 95px 20px 90px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--white);
+        }
+
+        /* === BACK TO PORTFOLIO BUTTON === */
+        .back-btn {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .back-btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.45);
+        }
+
+        /* === TOP CONTROL BAR === */
+        .control-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .ctrl-btn:hover, .ctrl-btn.active {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+            border-color: var(--neon-cyan);
+        }
+
+        .ctrl-btn.pdf-btn {
+            background: var(--neon-green);
+            color: #000;
+            border-color: var(--neon-green);
+        }
+        .ctrl-btn.pdf-btn:hover {
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* === SHARED WRAPPER === */
+        .cv-wrapper {
+            width: 100%;
+            max-width: 960px;
+            background: var(--white);
+            color: var(--text-dark);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .layout { display: none; }
+        .layout.active-layout { display: block; }
+
+        /* === LAYOUT 1: MODERN SPLIT === */
+        .layout-split { display: none; grid-template-columns: 320px 1fr; }
+        .layout-split.active-layout { display: grid; }
+
+        .split-sidebar {
+            background: linear-gradient(180deg, #0a0f1c 0%, #11192b 100%);
+            color: var(--white);
+            padding: 45px 30px;
+            border-right: 4px solid var(--neon-cyan);
+        }
+
+        .avatar-badge {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: rgba(0, 229, 255, 0.12);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+            overflow: hidden;
+            margin: 0 auto 22px auto;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: 800; color: var(--neon-green);
+        }
+        .avatar-badge img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+
+        .sidebar-block { margin-bottom: 30px; }
+
+        .sidebar-title {
+            font-size: 0.84rem; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--neon-green); font-weight: 700; margin-bottom: 14px;
+            padding-bottom: 6px; border-bottom: 1px solid rgba(0, 255, 136, 0.25);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .contact-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 0.86rem; color: #d1d5db; }
+        .contact-list li { display: flex; align-items: flex-start; gap: 10px; word-break: break-word; }
+        .contact-list i { color: var(--neon-cyan); margin-top: 3px; width: 16px; text-align: center; }
+
+        .skill-bar-item { margin-bottom: 13px; }
+        .skill-bar-top { display: flex; justify-content: space-between; font-size: 0.82rem; color: #e5e7eb; margin-bottom: 5px; }
+        .skill-bar-track { width: 100%; height: 7px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
+        .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green)); border-radius: 10px; box-shadow: 0 0 8px rgba(0, 229, 255, 0.45); }
+
+        .edu-side-item { margin-bottom: 13px; }
+        .edu-side-item h4 { font-size: 0.88rem; color: var(--white); font-weight: 600; }
+        .edu-side-item p { font-size: 0.79rem; color: #9ca3af; line-height: 1.4; }
+
+        .split-main { padding: 45px 42px; background: #ffffff; }
+
+        .cv-name-title {
+            font-size: 2.2rem; color: var(--navy); line-height: 1.15;
+            letter-spacing: 1px; text-transform: uppercase; font-weight: 800;
+        }
+
+        .cv-role-badge {
+            display: inline-block; background: rgba(0, 229, 255, 0.12); color: #0b4f6c;
+            border-left: 4px solid var(--neon-cyan); padding: 6px 14px;
+            font-size: 0.9rem; font-weight: 600; margin: 10px 0 26px 0;
+        }
+
+        .main-section { margin-bottom: 28px; }
+
+        .main-section-title {
+            font-size: 0.98rem; text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--navy); font-weight: 700; margin-bottom: 13px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .main-section-title i { color: #00a8c6; }
+        .main-section-title::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+
+        .objective-text { color: #374151; font-size: 0.94rem; line-height: 1.7; text-align: justify; }
+
+        .timeline-item { position: relative; padding-left: 22px; margin-bottom: 20px; border-left: 2px solid #cffafe; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px;
+            border-radius: 50%; background: #00a8c6; box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.18);
+        }
+        .exp-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+        .exp-role { font-size: 1.02rem; font-weight: 700; color: var(--navy); }
+        .exp-date { font-size: 0.78rem; font-weight: 600; color: #065f46; background: #ecfdf5; padding: 3px 10px; border-radius: 20px; }
+        .exp-school { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; margin-bottom: 7px; }
+        .exp-list { padding-left: 18px; color: #374151; font-size: 0.88rem; line-height: 1.6; }
+
+        /* === LAYOUT 2: EXECUTIVE === */
+        .layout-executive { background: #ffffff; }
+
+        .exec-header {
+            background: linear-gradient(135deg, #0a0f1c 0%, #11192b 100%);
+            color: var(--white);
+            padding: 38px 45px;
+            border-bottom: 5px solid var(--neon-cyan);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+
+        .exec-header h1 {
+            font-size: 2.1rem; letter-spacing: 1.5px; text-transform: uppercase;
+            color: var(--white); font-weight: 800;
+        }
+
+        .exec-header h2 {
+            font-size: 0.94rem; color: var(--neon-green); letter-spacing: 2px;
+            text-transform: uppercase; margin-top: 6px; font-weight: 600;
+        }
+
+        .exec-contact-strip { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: #d1d5db; }
+        .exec-contact-strip span i { color: var(--neon-cyan); width: 18px; margin-right: 6px; }
+
+        .exec-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 38px; padding: 38px 45px; }
+        .exec-right { border-left: 1px solid #e5e7eb; padding-left: 32px; }
+
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .tag-cloud span {
+            font-family: 'JetBrains Mono', monospace;
+            background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc;
+            padding: 5px 11px; border-radius: 10px; font-size: 0.76rem; font-weight: 600;
+        }
+
+        .exec-edu-list { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+        .exec-edu-list li { padding-left: 14px; border-left: 3px solid var(--neon-cyan); }
+        .exec-edu-list h4 { font-size: 0.94rem; color: var(--navy); font-weight: 700; }
+        .exec-edu-list p { font-size: 0.84rem; color: var(--text-muted); }
+
+        /* === PRINT / PDF SETTINGS === */
+        @media print {
+            @page { size: A4; margin: 0; }
+            body {
+                background: #ffffff !important; padding: 0 !important; margin: 0 !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            .control-bar, .back-btn { display: none !important; }
+            .cv-wrapper {
+                box-shadow: none !important; border-radius: 0 !important;
+                max-width: 100% !important; width: 100% !important; border: none !important;
+            }
+        }
+
+        /* === MOBILE === */
+        @media (max-width: 850px) {
+            .layout-split.active-layout { grid-template-columns: 1fr; }
+            .split-sidebar { border-right: none; border-bottom: 4px solid var(--neon-cyan); }
+            .split-main { padding: 30px 22px; }
+            .exec-header { padding: 28px 22px; }
+            .exec-body { grid-template-columns: 1fr; padding: 26px 22px; }
+            .exec-right { border-left: none; padding-left: 0; border-top: 1px solid #e5e7eb; padding-top: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACK TO PORTFOLIO -->
+    <a href="return.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+
+    <!-- CONTROL BAR -->
+    <div class="control-bar">
+        <button class="ctrl-btn active" id="btnLayout1" onclick="setLayout('split')">
+            <i class="fas fa-columns"></i> Layout 1: Modern Split
+        </button>
+        <button class="ctrl-btn" id="btnLayout2" onclick="setLayout('executive')">
+            <i class="fas fa-briefcase"></i> Layout 2: Executive
+        </button>
+        <button class="ctrl-btn pdf-btn" onclick="window.print()">
+            <i class="fas fa-file-pdf"></i> Save as PDF
+        </button>
+    </div>
+
+    <div class="cv-wrapper">
+
+        <!-- =====================================================
+             LAYOUT 1: MODERN SPLIT
+             ===================================================== -->
+        <div id="layout-split" class="layout active-layout layout-split">
+            <aside class="split-sidebar">
+                <div class="avatar-badge">
+                    <img src="images/profile.jpg" alt="Nelius Maina" onerror="this.style.display='none'; this.parentElement.innerText='NM';">
+                </div>
+
+                <div class="sidebar-block">
+                    <h3 class="sidebar-title"><i class="fas fa-address-card"></i> Contact</h3>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-phone"></i> <span>0112 077 526</span></li>
+                        <li><i class="fab fa-whatsapp"></i> <span>+254 112 077 526</span></li>
+                        <li><i class="fas fa-envelope"></i> <span>Neliusmaina59@gmail.com</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span>Nairobi, Kenya</span></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-block">
+                    <h3 class="sidebar-title"><i class="fas fa-star"></i> Technical Skills</h3>
+
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-top"><span>HTML5 &amp; CSS3</span><span>90%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-top"><span>Python Programming</span><span>82%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 82%;"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-top"><span>JavaScript</span><span>78%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 78%;"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-top"><span>SQL &amp; Databases</span><span>75%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-top"><span>Networking &amp; IT Support</span><span>85%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-block">
+                    <h3 class="sidebar-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+
+                    <div class="edu-side-item">
+                        <h4>The Nairobi National Polytechnic</h4>
+                        <p>Information Technology (IT)</p>
+                    </div>
+                    <div class="edu-side-item">
+                        <h4>Gathera Secondary School</h4>
+                        <p>Kenya Certificate of Secondary Education (KCSE)</p>
+                    </div>
+                    <div class="edu-side-item">
+                        <h4>Gathera Primary School</h4>
+                        <p>Kenya Certificate of Primary Education (KCPE)</p>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="split-main">
+                <h1 class="cv-name-title">Nelius<br>Maina</h1>
+                <div class="cv-role-badge">IT Student &amp; Web Developer</div>
+
+                <div class="main-section">
+                    <h2 class="main-section-title"><i class="fas fa-bullseye"></i> Career Objective</h2>
+                    <p class="objective-text">
+                        Motivated Information Technology student at The Nairobi National Polytechnic with hands-on experience in web development, Python programming, and IT troubleshooting. Seeking an internship or attachment opportunity to apply my technical skills, contribute to real-world projects, and grow as an IT professional.
+                    </p>
+                </div>
+
+                <div class="main-section">
+                    <h2 class="main-section-title"><i class="fas fa-code"></i> Featured Projects</h2>
+
+                    <div class="timeline-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Student Management System</span>
+                            <span class="exp-date">Web &amp; Database</span>
+                        </div>
+                        <div class="exp-school">Python, Flask, MySQL, HTML/CSS</div>
+                        <ul class="exp-list">
+                            <li>Built a role-based system to manage student records, grades, and attendance.</li>
+                            <li>Designed secure admin/teacher dashboards and automated report summaries.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Library Book Tracker</span>
+                            <span class="exp-date">Desktop App</span>
+                        </div>
+                        <div class="exp-school">Python, Tkinter, SQLite</div>
+                        <ul class="exp-list">
+                            <li>Created a catalog tool for tracking borrowed/returned books and due dates.</li>
+                            <li>Implemented search and status filters with clean local database storage.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="exp-header">
+                            <span class="exp-role">Personal Portfolio Website</span>
+                            <span class="exp-date">Frontend</span>
+                        </div>
+                        <div class="exp-school">HTML5, CSS3, JavaScript</div>
+                        <ul class="exp-list">
+                            <li>Developed a responsive dark-themed portfolio with interactive modals and print-ready CV.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="main-section">
+                    <h2 class="main-section-title"><i class="fas fa-award"></i> Core Strengths</h2>
+                    <p class="objective-text">
+                        Strong problem-solving and debugging mindset, fast learner, collaborative team player, and committed to writing clean, maintainable code.
+                    </p>
+                </div>
+            </main>
+        </div>
+
+        <!-- =====================================================
+             LAYOUT 2: EXECUTIVE
+             ===================================================== -->
+        <div id="layout-executive" class="layout layout-executive">
+            <header class="exec-header">
+                <div>
+                    <h1>Nelius Maina</h1>
+                    <h2>IT Student &amp; Software Developer</h2>
+                </div>
+                <div class="exec-contact-strip">
+                    <span><i class="fas fa-phone"></i> 0112 077 526</span>
+                    <span><i class="fab fa-whatsapp"></i> +254 112 077 526</span>
+                    <span><i class="fas fa-envelope"></i> Neliusmaina59@gmail.com</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</span>
+                </div>
+            </header>
+
+            <div class="exec-body">
+                <div class="exec-left">
+                    <div class="main-section">
+                        <h2 class="main-section-title"><i class="fas fa-bullseye"></i> Professional Summary</h2>
+                        <p class="objective-text">
+                            Motivated Information Technology student at The Nairobi National Polytechnic with hands-on experience in web development, Python programming, and IT troubleshooting. Seeking an internship or attachment opportunity to apply my technical skills and contribute to impactful technology projects.
+                        </p>
+                    </div>
+
+                    <div class="main-section">
+                        <h2 class="main-section-title"><i class="fas fa-code"></i> Selected Projects</h2>
+
+                        <div class="timeline-item">
+                            <div class="exp-header">
+                                <span class="exp-role">Student Management System</span>
+                                <span class="exp-date">Web App</span>
+                            </div>
+                            <div class="exp-school">Python, Flask, MySQL, HTML/CSS</div>
+                            <ul class="exp-list">
+                                <li>Student records, grade tracking, and role-based login dashboard.</li>
+                                <li>Automated summary reports and responsive interface.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="exp-header">
+                                <span class="exp-role">Library Book Tracker</span>
+                                <span class="exp-date">Desktop App</span>
+                            </div>
+                            <div class="exp-school">Python, Tkinter, SQLite</div>
+                            <ul class="exp-list">
+                                <li>Book borrowing/returning system with search and due-date status.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="exp-header">
+                                <span class="exp-role">Portfolio &amp; Networking Labs</span>
+                                <span class="exp-date">Frontend &amp; IT</span>
+                            </div>
+                            <div class="exp-school">HTML/CSS/JS, Cisco Packet Tracer</div>
+                            <ul class="exp-list">
+                                <li>Responsive web portfolio and LAN setup/troubleshooting simulations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exec-right">
+                    <div class="main-section">
+                        <h2 class="main-section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                        <ul class="exec-edu-list">
+                            <li>
+                                <h4>The Nairobi National Polytechnic</h4>
+                                <p>Information Technology (IT)</p>
+                            </li>
+                            <li>
+                                <h4>Gathera Secondary School</h4>
+                                <p>Kenya Certificate of Secondary Education (KCSE)</p>
+                            </li>
+                            <li>
+                                <h4>Gathera Primary School</h4>
+                                <p>Kenya Certificate of Primary Education (KCPE)</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-section">
+                        <h2 class="main-section-title"><i class="fas fa-star"></i> Key Competencies</h2>
+                        <div class="tag-cloud">
+                            <span>HTML5 &amp; CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Python</span>
+                            <span>SQL / SQLite</span>
+                            <span>Flask</span>
+                            <span>Git &amp; GitHub</span>
+                            <span>Networking (LAN)</span>
+                            <span>Cisco Packet Tracer</span>
+                            <span>IT Support</span>
+                            <span>Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LAYOUT SWITCHER SCRIPT -->
+    <script>
+        function setLayout(type) {
+            const split = document.getElementById('layout-split');
+            const executive = document.getElementById('layout-executive');
+            const btn1 = document.getElementById('btnLayout1');
+            const btn2 = document.getElementById('btnLayout2');
+
+            if (type === 'split') {
+                split.classList.add('active-layout');
+                executive.classList.remove('active-layout');
+                btn1.classList.add('active');
+                btn2.classList.remove('active');
+            } else {
+                executive.classList.add('active-layout');
+                split.classList.remove('active-layout');
+                btn2.classList.add('active');
+                btn1.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

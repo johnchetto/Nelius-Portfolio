@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Nelius Maina</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0f1c;
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+            --neon-cyan: #00e5ff;
+            --neon-green: #00ff88;
+            --card-bg: rgba(17, 25, 43, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 8%;
+            position: relative;
+            z-index: 100;
+            background: rgba(10, 15, 28, 0.88);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--neon-cyan); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
+
+        nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
+        nav a.active, nav a:hover { color: var(--neon-cyan); }
+
+        /* === SERVICES SECTION WITH BACKGROUND IMAGE === */
+        .services-section {
+            position: relative;
+            flex: 1;
+            padding: 60px 8% 90px 8%;
+            width: 100%;
+            background-image: url('images/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 15, 28, 0.86);
+            z-index: 1;
+        }
+
+        .services-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1250px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 55px;
+            font-size: 1.05rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 28px;
+        }
+
+        /* Glassmorphism Service Cards */
+        .service-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 4px solid transparent;
+            border-radius: 14px;
+            padding: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: transform 0.35s ease, border-color 0.35s ease,
+                        background-color 0.35s ease, box-shadow 0.35s ease;
+            opacity: 0;
+            animation: cardFadeUp 0.65s ease forwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.08s; }
+        .service-card:nth-child(2) { animation-delay: 0.16s; }
+        .service-card:nth-child(3) { animation-delay: 0.24s; }
+        .service-card:nth-child(4) { animation-delay: 0.32s; }
+        .service-card:nth-child(5) { animation-delay: 0.40s; }
+        .service-card:nth-child(6) { animation-delay: 0.48s; }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-card:hover {
+            border-left-color: var(--neon-cyan);
+            border-color: rgba(0, 229, 255, 0.4);
+            background-color: rgba(20, 30, 52, 0.92);
+            transform: translateX(10px) translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5),
+                        0 0 18px rgba(0, 229, 255, 0.22);
+        }
+
+        .service-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.15);
+            transition: color 0.3s ease, transform 0.3s ease;
+            line-height: 1;
+        }
+
+        .service-card:hover .service-number {
+            color: var(--neon-green);
+            transform: scale(1.08);
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.45);
+        }
+
+        .service-content h3 {
+            font-size: 1.22rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .service-content p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background: #060a14;
+            border-top: 2px solid rgba(0, 229, 255, 0.22);
+            padding: 45px 8% 25px 8%;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; max-width: 1200px; margin: 0 auto 35px auto; }
+        .footer-brand h3 { font-size: 1.4rem; font-weight: 800; color: var(--neon-cyan); margin-bottom: 10px; }
+        .footer-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 320px; }
+        .footer-col h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); margin-bottom: 15px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--neon-cyan); padding-left: 5px; }
+
+        .footer-socials { display: flex; gap: 12px; margin-top: 14px; }
+        .footer-socials a { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0, 229, 255, 0.45); color: var(--neon-cyan); text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        .footer-socials a:hover { background-color: var(--neon-cyan); color: #000; box-shadow: 0 0 12px var(--neon-cyan); transform: translateY(-2px); }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); max-width: 1200px; margin: 0 auto; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+            nav { position: absolute; top: 82px; left: -100%; flex-direction: column; background-color: #11192b; width: 100%; text-align: center; padding: 20px 0; gap: 20px; transition: 0.4s ease; box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 99; }
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .services-section { padding: 35px 5% 55px 5%; background-attachment: scroll; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card:hover { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Nelius<span>.</span></a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+        <div class="services-inner">
+            <h2 class="section-title">IT Services</h2>
+            <p class="section-subtitle">Practical technology services offered by Nelius Maina.</p>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <div class="service-content">
+                        <h3>Website Design &amp; Development</h3>
+                        <p>Building clean, responsive websites for individuals, schools, and small businesses using HTML, CSS, JavaScript, and modern frameworks.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <div class="service-content">
+                        <h3>IT Support &amp; PC Troubleshooting</h3>
+                        <p>Diagnosing hardware and software issues, OS installation, virus removal, driver setup, and general computer maintenance.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-content">
+                        <h3>Network Setup &amp; Configuration</h3>
+                        <p>LAN setup, IP addressing, router configuration, Wi-Fi troubleshooting, and basic network security for homes and small offices.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">04</div>
+                    <div class="service-content">
+                        <h3>Database Design &amp; Management</h3>
+                        <p>Designing structured SQL/SQLite databases, creating tables, writing queries, and managing data entry systems.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">05</div>
+                    <div class="service-content">
+                        <h3>Custom Python Scripts &amp; Automation</h3>
+                        <p>Writing practical Python scripts for automation, simple desktop tools, data processing, and small management systems.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">06</div>
+                    <div class="service-content">
+                        <h3>Tech Mentorship &amp; Student Projects</h3>
+                        <p>Guiding fellow students with coursework projects, debugging code, and learning foundational programming &amp; IT skills.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Nelius Maina.</h3>
+                <p>IT Student at The Nairobi National Polytechnic focused on clean code, modern web experiences, and practical technology solutions.</p>
+                <div class="footer-socials">
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/254112077526" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:Neliusmaina59@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nelius Maina. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Nelius Maina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0a0f1c;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --neon-cyan: #00e5ff;
+            --neon-green: #00ff88;
+            --card-bg: #11192b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 28px 8%; position: relative; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--neon-cyan); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
+        nav a.active, nav a:hover { color: var(--neon-cyan); }
+
+        .contact-section { padding: 40px 8% 80px 8%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .section-title { font-size: 2.4rem; color: var(--neon-cyan); text-transform: uppercase; font-weight: 800; margin-bottom: 10px; }
+        .section-subtitle { color: var(--text-muted); margin-bottom: 50px; font-size: 1.05rem; max-width: 560px; }
+
+        .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; width: 100%; max-width: 950px; }
+
+        .contact-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px; padding: 35px 25px;
+            display: flex; flex-direction: column; align-items: center;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-card:hover { transform: translateY(-8px); border-color: var(--neon-cyan); box-shadow: 0 12px 28px rgba(0,0,0,0.5), 0 0 18px rgba(0, 229, 255, 0.22); }
+
+        .card-icon {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: rgba(0, 229, 255, 0.1); border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan); display: flex; justify-content: center; align-items: center;
+            font-size: 1.6rem; margin-bottom: 18px; transition: 0.3s;
+        }
+        .contact-card:hover .card-icon { background: var(--neon-cyan); color: #000; box-shadow: 0 0 18px var(--neon-cyan); }
+
+        .contact-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .contact-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 22px; word-break: break-word; }
+
+        .contact-btn {
+            background-color: var(--neon-green);
+            color: #000; padding: 11px 24px; border-radius: 30px;
+            text-decoration: none; font-weight: 600; font-size: 0.92rem;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; transition: 0.3s;
+        }
+        .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4); }
+
+        footer { margin-top: auto; background: #060a14; border-top: 2px solid rgba(0, 229, 255, 0.22); padding: 45px 8% 25px 8%; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; max-width: 1200px; margin: 0 auto 35px auto; }
+        .footer-brand h3 { font-size: 1.4rem; font-weight: 800; color: var(--neon-cyan); margin-bottom: 10px; }
+        .footer-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 320px; }
+        .footer-col h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); margin-bottom: 15px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--neon-cyan); padding-left: 5px; }
+
+        .footer-socials { display: flex; gap: 12px; margin-top: 14px; }
+        .footer-socials a { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0, 229, 255, 0.45); color: var(--neon-cyan); text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        .footer-socials a:hover { background-color: var(--neon-cyan); color: #000; box-shadow: 0 0 12px var(--neon-cyan); transform: translateY(-2px); }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); max-width: 1200px; margin: 0 auto; }
+
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+            nav { position: absolute; top: 82px; left: -100%; flex-direction: column; background-color: #11192b; width: 100%; text-align: center; padding: 20px 0; gap: 20px; transition: 0.4s ease; box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 99; }
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .contact-section { padding: 20px 5% 50px 5%; }
+        }
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Nelius<span>.</span></a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="services.html">Services</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <section class="contact-section">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Click any option below to directly email, WhatsApp, or call Nelius Maina for internships, projects, or IT inquiries.</p>
+
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="card-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Email Me</h3>
+                <p>Neliusmaina59@gmail.com</p>
+                <a href="mailto:Neliusmaina59@gmail.com?subject=IT%20Opportunity%20Inquiry" class="contact-btn">
+                    <i class="fas fa-paper-plane"></i> Send Email
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="card-icon"><i class="fab fa-whatsapp"></i></div>
+                <h3>WhatsApp</h3>
+                <p>0112 077 526</p>
+                <a href="https://wa.me/254112077526?text=Hello%20Nelius,%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="contact-btn">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="card-icon"><i class="fas fa-phone"></i></div>
+                <h3>Direct Call</h3>
+                <p>0112 077 526</p>
+                <a href="tel:0112077526" class="contact-btn">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Nelius Maina.</h3>
+                <p>IT Student at The Nairobi National Polytechnic focused on clean code, modern web experiences, and practical technology solutions.</p>
+                <div class="footer-socials">
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/254112077526" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:Neliusmaina59@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nelius Maina. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Nelius Maina</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0f1c;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --neon-cyan: #00e5ff;
+            --neon-green: #00ff88;
+            --card-bg: #11192b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--neon-cyan); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
+
+        nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
+        nav a.active, nav a:hover { color: var(--neon-cyan); }
+
+        /* === SKILLS SECTION === */
+        .skills-section {
+            padding: 30px 8% 80px 8%;
+            flex: 1;
+            max-width: 1250px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.22);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 1.05rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 28px;
+            margin-bottom: 45px;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            opacity: 0;
+            animation: cardFadeUp 0.65s ease forwards;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.08s; }
+        .skill-card:nth-child(2) { animation-delay: 0.18s; }
+        .skill-card:nth-child(3) { animation-delay: 0.28s; }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+            opacity: 0.45;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0, 229, 255, 0.55);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 229, 255, 0.18);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .card-icon {
+            width: 50px; height: 50px;
+            border-radius: 13px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--neon-cyan);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.35rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.2rem;
+        }
+
+        /* Progress bars */
+        .skill-item { margin-bottom: 18px; }
+
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 7px;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .skill-top span:last-child {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--neon-green);
+            font-size: 0.82rem;
+        }
+
+        .skill-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+            width: 0;
+            animation: growBar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes growBar {
+            to { width: var(--target-width); }
+        }
+
+        /* Tag Cloud for Tools */
+        .tools-box {
+            background: linear-gradient(135deg, #11192b 0%, #0a0f1c 100%);
+            border: 1px solid rgba(0, 255, 136, 0.22);
+            border-radius: 18px;
+            padding: 32px;
+        }
+
+        .tools-box h3 {
+            color: var(--neon-green);
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-cloud span {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 255, 136, 0.08);
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background: #060a14;
+            border-top: 2px solid rgba(0, 229, 255, 0.22);
+            padding: 45px 8% 25px 8%;
+        }
+
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; max-width: 1200px; margin: 0 auto 35px auto; }
+        .footer-brand h3 { font-size: 1.4rem; font-weight: 800; color: var(--neon-cyan); margin-bottom: 10px; }
+        .footer-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 320px; }
+        .footer-col h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); margin-bottom: 15px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--neon-cyan); padding-left: 5px; }
+
+        .footer-socials { display: flex; gap: 12px; margin-top: 14px; }
+        .footer-socials a { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0, 229, 255, 0.45); color: var(--neon-cyan); text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        .footer-socials a:hover { background-color: var(--neon-cyan); color: #000; box-shadow: 0 0 12px var(--neon-cyan); transform: translateY(-2px); }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); max-width: 1200px; margin: 0 auto; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+            nav { position: absolute; top: 82px; left: -100%; flex-direction: column; background-color: #11192b; width: 100%; text-align: center; padding: 20px 0; gap: 20px; transition: 0.4s ease; box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 99; }
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .skills-section { padding: 20px 5% 50px 5%; }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Nelius<span>.</span></a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html" class="active">Skills</a>
+            <a href="services.html">Services</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills-section">
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-subtitle">Programming, IT systems, and tools I use to build and troubleshoot technology.</p>
+
+        <div class="skills-grid">
+
+            <!-- Card 1: Programming & Web -->
+            <div class="skill-card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h3>Programming &amp; Web</h3>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>HTML5 &amp; CSS3</span><span>90%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 90%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>JavaScript</span><span>78%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 78%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Python</span><span>80%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 80%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>SQL &amp; Databases</span><span>75%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 75%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Card 2: IT & Systems -->
+            <div class="skill-card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>IT &amp; Systems</h3>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Networking (LAN / TCP-IP)</span><span>82%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 82%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>PC Troubleshooting &amp; Support</span><span>88%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 88%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Windows &amp; Linux Basics</span><span>76%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 76%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Database Design</span><span>72%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 72%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Card 3: Workflow & Soft Skills -->
+            <div class="skill-card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-users-gear"></i></div>
+                    <h3>Workflow &amp; Soft Skills</h3>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Problem Solving &amp; Debugging</span><span>90%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 90%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Git &amp; GitHub Version Control</span><span>80%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 80%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Teamwork &amp; Communication</span><span>85%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 85%;"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top"><span>Fast Learner &amp; Adaptability</span><span>92%</span></div>
+                    <div class="skill-track"><div class="skill-fill" style="--target-width: 92%;"></div></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tools & Technologies -->
+        <div class="tools-box">
+            <h3><i class="fas fa-screwdriver-wrench"></i> Tools &amp; Technologies</h3>
+            <div class="tag-cloud">
+                <span>VS Code</span>
+                <span>Git &amp; GitHub</span>
+                <span>Python 3</span>
+                <span>MySQL / SQLite</span>
+                <span>Flask</span>
+                <span>Cisco Packet Tracer</span>
+                <span>Windows OS</span>
+                <span>Linux CLI</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Responsive Design</span>
+                <span>Netlify / GitHub Pages</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Nelius Maina.</h3>
+                <p>IT Student at The Nairobi National Polytechnic focused on clean code, modern web experiences, and practical technology solutions.</p>
+                <div class="footer-socials">
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/254112077526" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:Neliusmaina59@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nelius Maina. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>
