@@ -39,21 +39,23 @@
             padding: 28px 8%;
             position: relative;
             z-index: 100;
+            background: rgba(10, 15, 28, 0.88);
+            backdrop-filter: blur(8px);
         }
 
         .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
         .logo span { color: var(--neon-cyan); }
         .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
 
-        nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
-        nav a { text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
+        nav { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.82rem; font-weight: 600; white-space: nowrap; transition: 0.3s; }
         nav a.active, nav a:hover { color: var(--neon-cyan); }
 
         /* === PROJECTS SECTION === */
         .projects-section {
-            padding: 30px 8% 80px 8%;
+            padding: 40px 8% 80px 8%;
             flex: 1;
-            max-width: 1250px;
+            max-width: 1280px;
             margin: 0 auto;
             width: 100%;
         }
@@ -65,15 +67,137 @@
             font-weight: 800;
             margin-bottom: 10px;
             text-align: center;
-            text-shadow: 0 0 20px rgba(0, 229, 255, 0.22);
+            text-shadow: 0 0 25px rgba(0, 229, 255, 0.28);
         }
 
         .section-subtitle {
             text-align: center;
             color: var(--text-muted);
-            margin-bottom: 48px;
+            margin-bottom: 36px;
             font-size: 1.05rem;
         }
+
+        /* === FILTER TABS === */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 45px;
+        }
+
+        .filter-tab {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid rgba(0, 229, 255, 0.35);
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--neon-cyan);
+            color: #000;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* === LIVE COMMERCIAL PROJECTS === */
+        .live-showcase-title {
+            font-size: 1.3rem;
+            color: var(--neon-green);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .live-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 26px;
+            margin-bottom: 55px;
+        }
+
+        .live-card {
+            background: linear-gradient(145deg, #131d32 0%, #0d1424 100%);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .live-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-green);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 255, 136, 0.22);
+        }
+
+        .live-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .live-icon {
+            width: 50px; height: 50px;
+            border-radius: 13px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--neon-green);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.3rem;
+        }
+
+        .live-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #000;
+            background: var(--neon-green);
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .live-card h3 { font-size: 1.2rem; margin-bottom: 4px; }
+        .live-domain {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+        }
+        .live-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .live-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .live-tags span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .live-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
         /* === FEATURED PROJECT === */
         .featured-project {
@@ -111,20 +235,9 @@
             margin-bottom: 16px;
         }
 
-        .featured-project h3 {
-            font-size: 1.85rem;
-            line-height: 1.25;
-            margin-bottom: 14px;
-        }
-
+        .featured-project h3 { font-size: 1.85rem; line-height: 1.25; margin-bottom: 14px; }
         .featured-project h3 span { color: var(--neon-cyan); }
-
-        .featured-project p {
-            color: var(--text-muted);
-            font-size: 0.96rem;
-            line-height: 1.75;
-            margin-bottom: 18px;
-        }
+        .featured-project p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.75; margin-bottom: 18px; }
 
         .project-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
         .project-tags span {
@@ -157,18 +270,10 @@
         }
 
         .impact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-        .impact-list li {
-            display: flex; align-items: flex-start; gap: 10px;
-            font-size: 0.9rem; color: #d1d5db; line-height: 1.5;
-        }
+        .impact-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: #d1d5db; line-height: 1.5; }
         .impact-list li i { color: var(--neon-cyan); margin-top: 3px; }
 
-        .featured-actions {
-            margin-top: 20px;
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .featured-actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
 
         .btn-sm-primary {
             background: var(--neon-cyan);
@@ -202,7 +307,7 @@
             gap: 7px;
             transition: 0.3s;
         }
-        .btn-sm-outline:hover { background: var(--neon-green); color: #000; }
+        .btn-sm-outline:hover { background: var(--neon-green); color: #000; box-shadow: 0 0 15px rgba(0, 255, 136, 0.35); }
 
         /* === PROJECTS GRID === */
         .projects-grid {
@@ -230,7 +335,7 @@
             top: 0; left: 0;
             width: 100%; height: 4px;
             background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
-            opacity: 0.4;
+            opacity: 0.45;
             transition: opacity 0.3s ease;
         }
 
@@ -241,12 +346,7 @@
         }
         .project-card:hover::before { opacity: 1; }
 
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 
         .project-icon {
             width: 52px; height: 52px;
@@ -277,45 +377,14 @@
             border-radius: 20px;
         }
 
-        .project-card h3 {
-            font-size: 1.22rem;
-            margin-bottom: 10px;
-        }
+        .project-card h3 { font-size: 1.22rem; margin-bottom: 10px; }
+        .project-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 18px; }
 
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.65;
-            margin-bottom: 18px;
-        }
+        .card-highlights { list-style: none; margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+        .card-highlights li { font-size: 0.86rem; color: #d1d5db; display: flex; align-items: center; gap: 8px; }
+        .card-highlights li i { color: var(--neon-cyan); font-size: 0.78rem; }
 
-        .card-highlights {
-            list-style: none;
-            margin-bottom: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .card-highlights li {
-            font-size: 0.86rem;
-            color: #d1d5db;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .card-highlights li i {
-            color: var(--neon-cyan);
-            font-size: 0.78rem;
-        }
-
-        .card-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 16px;
-        }
+        .card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
         /* === PROJECT MODAL === */
         .project-modal {
@@ -333,10 +402,7 @@
             transition: opacity 0.3s ease;
         }
 
-        .project-modal.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .project-modal.active { opacity: 1; pointer-events: auto; }
 
         .modal-box {
             background: #11192b;
@@ -356,22 +422,13 @@
         .project-modal.active .modal-box { transform: scale(1); }
 
         .modal-close {
-            position: absolute;
-            top: 18px;
-            right: 22px;
-            font-size: 1.8rem;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: 0.3s;
+            position: absolute; top: 18px; right: 22px;
+            font-size: 1.8rem; color: var(--text-main);
+            cursor: pointer; transition: 0.3s;
         }
         .modal-close:hover { color: var(--neon-cyan); transform: scale(1.15) rotate(90deg); }
 
-        .modal-box h3 {
-            font-size: 1.45rem;
-            color: var(--neon-cyan);
-            margin-bottom: 8px;
-            padding-right: 30px;
-        }
+        .modal-box h3 { font-size: 1.45rem; color: var(--neon-cyan); margin-bottom: 8px; padding-right: 30px; }
 
         .modal-meta {
             font-family: 'JetBrains Mono', monospace;
@@ -382,20 +439,11 @@
 
         .modal-section { margin-bottom: 18px; }
         .modal-section h4 {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--neon-green);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--neon-green); margin-bottom: 8px;
+            display: flex; align-items: center; gap: 8px;
         }
-        .modal-section p, .modal-section ul {
-            color: #d1d5db;
-            font-size: 0.93rem;
-            line-height: 1.65;
-        }
+        .modal-section p, .modal-section ul { color: #d1d5db; font-size: 0.93rem; line-height: 1.65; }
         .modal-section ul { padding-left: 20px; }
 
         /* === CTA BANNER === */
@@ -475,152 +523,232 @@
     <!-- PROJECTS SECTION -->
     <section class="projects-section">
         <h2 class="section-title">My Projects</h2>
-        <p class="section-subtitle">Practical IT and software development projects built by Nelius Maina.</p>
+        <p class="section-subtitle">Real commercial platforms and academic IT projects designed &amp; built by Nelius Maina.</p>
 
-        <!-- FEATURED PROJECT -->
-        <div class="featured-project">
-            <div>
-                <div class="featured-badge">
-                    <i class="fas fa-star"></i> Featured Project
-                </div>
-                <h3>Student Management System — <span>Web & Database Application</span></h3>
-                <p>
-                    A web-based system designed to help schools manage student records, grades, attendance, and class schedules efficiently. Built as part of my IT coursework at The Nairobi National Polytechnic.
-                </p>
-                <p>
-                    Features role-based login for administrators and teachers, a clean dashboard, and a secure database for fast record retrieval and report generation.
-                </p>
-                <div class="project-tags">
-                    <span>HTML/CSS</span>
-                    <span>Python</span>
-                    <span>MySQL</span>
-                    <span>Flask</span>
-                    <span>Git</span>
-                </div>
-            </div>
+        <!-- FILTER TABS -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterProjects('all', this)">All Projects</button>
+            <button class="filter-tab" onclick="filterProjects('live', this)">Live Platforms</button>
+            <button class="filter-tab" onclick="filterProjects('academic', this)">Academic Projects</button>
+        </div>
 
-            <div class="impact-panel">
-                <h4><i class="fas fa-terminal"></i> Key Highlights</h4>
-                <ul class="impact-list">
-                    <li><i class="fas fa-check-circle"></i> Full CRUD functionality for student records & grades.</li>
-                    <li><i class="fas fa-check-circle"></i> Secure login authentication and role permissions.</li>
-                    <li><i class="fas fa-check-circle"></i> Responsive dashboard for desktop and mobile.</li>
-                    <li><i class="fas fa-check-circle"></i> Automated report summaries for teachers.</li>
-                </ul>
-                <div class="featured-actions">
-                    <button class="btn-sm-primary" onclick="openProject(0)">
-                        <i class="fas fa-info-circle"></i> View Details
-                    </button>
-                    <a href="contact.html" class="btn-sm-outline">
-                        <i class="fas fa-envelope"></i> Request Demo
-                    </a>
+        <!-- LIVE COMMERCIAL PLATFORMS -->
+        <div class="project-group" data-group="live">
+            <h3 class="live-showcase-title"><i class="fas fa-rocket"></i> Live Commercial Platforms</h3>
+            <div class="live-grid">
+
+                <!-- LiveHoldSystem -->
+                <div class="live-card">
+                    <div>
+                        <div class="live-top">
+                            <div class="live-icon"><i class="fas fa-couch"></i></div>
+                            <span class="live-badge">Live E-Commerce</span>
+                        </div>
+                        <h3>LiveHoldSystem</h3>
+                        <div class="live-domain">liveholdsystem.co.ke</div>
+                        <p>Online furniture store platform built for selling and managing furniture products with catalog, cart, and order management.</p>
+                        <div class="live-tags">
+                            <span>HTML/CSS</span>
+                            <span>JavaScript</span>
+                            <span>Python</span>
+                            <span>MySQL</span>
+                        </div>
+                    </div>
+                    <div class="live-actions">
+                        <a href="https://liveholdsystem.co.ke" target="_blank" rel="noopener noreferrer" class="btn-sm-primary">
+                            <i class="fas fa-external-link-alt"></i> Visit Live Site
+                        </a>
+                    </div>
                 </div>
+
+                <!-- AmazingTrails -->
+                <div class="live-card">
+                    <div>
+                        <div class="live-top">
+                            <div class="live-icon"><i class="fas fa-compass"></i></div>
+                            <span class="live-badge">Live Tourism</span>
+                        </div>
+                        <h3>AmazingTrails</h3>
+                        <div class="live-domain">amazingtrails.co.ke</div>
+                        <p>Tourist booking and safari exploration platform connecting travelers with curated tour packages across Kenya.</p>
+                        <div class="live-tags">
+                            <span>HTML/CSS</span>
+                            <span>JavaScript</span>
+                            <span>Booking UI</span>
+                            <span>Responsive</span>
+                        </div>
+                    </div>
+                    <div class="live-actions">
+                        <a href="https://amazingtrails.co.ke" target="_blank" rel="noopener noreferrer" class="btn-sm-primary">
+                            <i class="fas fa-external-link-alt"></i> Visit Live Site
+                        </a>
+                    </div>
+                </div>
+
+                <!-- EverlastingEssentials -->
+                <div class="live-card">
+                    <div>
+                        <div class="live-top">
+                            <div class="live-icon"><i class="fas fa-store"></i></div>
+                            <span class="live-badge">Live Marketplace</span>
+                        </div>
+                        <h3>Everlasting Essentials</h3>
+                        <div class="live-domain">everlastingessentials.co.ke</div>
+                        <p>Multi-category online marketplace working like Jumia — browse products, add to cart, and place orders across categories.</p>
+                        <div class="live-tags">
+                            <span>HTML/CSS</span>
+                            <span>JavaScript</span>
+                            <span>Python</span>
+                            <span>SQL</span>
+                        </div>
+                    </div>
+                    <div class="live-actions">
+                        <a href="https://everlastingessentials.co.ke" target="_blank" rel="noopener noreferrer" class="btn-sm-primary">
+                            <i class="fas fa-external-link-alt"></i> Visit Live Site
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <!-- OTHER PROJECTS GRID -->
-        <div class="projects-grid">
-
-            <!-- Project 2 -->
-            <div class="project-card">
+        <!-- FEATURED ACADEMIC PROJECT -->
+        <div class="project-group" data-group="academic">
+            <div class="featured-project">
                 <div>
-                    <div class="card-top">
-                        <div class="project-icon"><i class="fas fa-globe"></i></div>
-                        <span class="project-category">Web Design</span>
+                    <div class="featured-badge">
+                        <i class="fas fa-star"></i> Featured Academic Project
                     </div>
-                    <h3>Personal Portfolio Website</h3>
+                    <h3>Student Management System — <span>Web &amp; Database Application</span></h3>
                     <p>
-                        A modern dark-themed portfolio built with HTML, CSS, and JavaScript to showcase skills, projects, and contact options.
+                        A web-based system designed to help schools manage student records, grades, attendance, and class schedules efficiently. Built as part of my IT coursework at The Nairobi National Polytechnic.
                     </p>
-                    <ul class="card-highlights">
-                        <li><i class="fas fa-circle"></i> Fully responsive mobile layout with hamburger nav</li>
-                        <li><i class="fas fa-circle"></i> Smooth CSS animations & interactive cards</li>
-                        <li><i class="fas fa-circle"></i> Printable CV & certificate pages</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="project-tags">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn-sm-outline" onclick="openProject(1)">
-                            <i class="fas fa-eye"></i> Details
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card">
-                <div>
-                    <div class="card-top">
-                        <div class="project-icon"><i class="fas fa-book"></i></div>
-                        <span class="project-category">Database App</span>
-                    </div>
-                    <h3>Library Book Tracker</h3>
                     <p>
-                        A simple catalog system for tracking borrowed books, due dates, and library members with search and filter functions.
+                        Features role-based login for administrators and teachers, a clean dashboard, and a secure database for fast record retrieval and report generation.
                     </p>
-                    <ul class="card-highlights">
-                        <li><i class="fas fa-circle"></i> Add, search, and update book records</li>
-                        <li><i class="fas fa-circle"></i> Borrow/return tracking with status indicators</li>
-                        <li><i class="fas fa-circle"></i> SQL database integration</li>
-                    </ul>
-                </div>
-                <div>
                     <div class="project-tags">
+                        <span>HTML/CSS</span>
                         <span>Python</span>
-                        <span>SQLite</span>
-                        <span>Tkinter</span>
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn-sm-outline" onclick="openProject(2)">
-                            <i class="fas fa-eye"></i> Details
-                        </button>
+                        <span>MySQL</span>
+                        <span>Flask</span>
+                        <span>Git</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Project 4 -->
-            <div class="project-card">
-                <div>
-                    <div class="card-top">
-                        <div class="project-icon"><i class="fas fa-network-wired"></i></div>
-                        <span class="project-category">Networking</span>
-                    </div>
-                    <h3>Network Troubleshooting Guide</h3>
-                    <p>
-                        A practical IT support documentation and lab simulation covering LAN setup, IP addressing, router configuration, and common network fixes.
-                    </p>
-                    <ul class="card-highlights">
-                        <li><i class="fas fa-circle"></i> Step-by-step LAN configuration guide</li>
-                        <li><i class="fas fa-circle"></i> Cisco Packet Tracer lab simulations</li>
-                        <li><i class="fas fa-circle"></i> Diagnostic checklist for common issues</li>
+                <div class="impact-panel">
+                    <h4><i class="fas fa-terminal"></i> Key Highlights</h4>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-check-circle"></i> Full CRUD functionality for student records &amp; grades.</li>
+                        <li><i class="fas fa-check-circle"></i> Secure login authentication and role permissions.</li>
+                        <li><i class="fas fa-check-circle"></i> Responsive dashboard for desktop and mobile.</li>
+                        <li><i class="fas fa-check-circle"></i> Automated report summaries for teachers.</li>
                     </ul>
-                </div>
-                <div>
-                    <div class="project-tags">
-                        <span>Networking</span>
-                        <span>Packet Tracer</span>
-                        <span>TCP/IP</span>
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn-sm-outline" onclick="openProject(3)">
-                            <i class="fas fa-eye"></i> Details
+                    <div class="featured-actions">
+                        <button class="btn-sm-primary" onclick="openProject(0)">
+                            <i class="fas fa-info-circle"></i> View Details
                         </button>
+                        <a href="contact.html" class="btn-sm-outline">
+                            <i class="fas fa-envelope"></i> Request Demo
+                        </a>
                     </div>
                 </div>
             </div>
 
+            <!-- OTHER ACADEMIC / LAB PROJECTS -->
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div>
+                        <div class="card-top">
+                            <div class="project-icon"><i class="fas fa-globe"></i></div>
+                            <span class="project-category">Web Design</span>
+                        </div>
+                        <h3>Personal Portfolio Website</h3>
+                        <p>A modern dark-themed portfolio built with HTML, CSS, and JavaScript to showcase skills, projects, and contact options.</p>
+                        <ul class="card-highlights">
+                            <li><i class="fas fa-circle"></i> Fully responsive mobile layout with hamburger nav</li>
+                            <li><i class="fas fa-circle"></i> Smooth CSS animations &amp; interactive cards</li>
+                            <li><i class="fas fa-circle"></i> Printable CV &amp; certificate pages</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="project-tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-sm-outline" onclick="openProject(1)">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="card-top">
+                            <div class="project-icon"><i class="fas fa-book"></i></div>
+                            <span class="project-category">Database App</span>
+                        </div>
+                        <h3>Library Book Tracker</h3>
+                        <p>A simple catalog system for tracking borrowed books, due dates, and library members with search and filter functions.</p>
+                        <ul class="card-highlights">
+                            <li><i class="fas fa-circle"></i> Add, search, and update book records</li>
+                            <li><i class="fas fa-circle"></i> Borrow/return tracking with status indicators</li>
+                            <li><i class="fas fa-circle"></i> SQL database integration</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>SQLite</span>
+                            <span>Tkinter</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-sm-outline" onclick="openProject(2)">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="card-top">
+                            <div class="project-icon"><i class="fas fa-network-wired"></i></div>
+                            <span class="project-category">Networking</span>
+                        </div>
+                        <h3>Network Troubleshooting Guide</h3>
+                        <p>A practical IT support documentation and lab simulation covering LAN setup, IP addressing, router configuration, and common fixes.</p>
+                        <ul class="card-highlights">
+                            <li><i class="fas fa-circle"></i> Step-by-step LAN configuration guide</li>
+                            <li><i class="fas fa-circle"></i> Cisco Packet Tracer lab simulations</li>
+                            <li><i class="fas fa-circle"></i> Diagnostic checklist for common issues</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="project-tags">
+                            <span>Networking</span>
+                            <span>Packet Tracer</span>
+                            <span>TCP/IP</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-sm-outline" onclick="openProject(3)">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
         <!-- CTA -->
         <div class="projects-cta">
             <div>
-                <h3>Want to collaborate or see more code?</h3>
-                <p>Check my skills & CV, or reach out directly via Email/WhatsApp.</p>
+                <h3>Want to collaborate or need a website like these?</h3>
+                <p>Check my skills &amp; CV, or reach out directly via Email/WhatsApp.</p>
             </div>
             <div class="cta-buttons">
                 <a href="skills.html" class="btn-sm-outline">View Skills</a>
@@ -637,11 +765,11 @@
             <p class="modal-meta" id="modalMeta"></p>
 
             <div class="modal-section">
-                <h4><i class="fas fa-bullseye"></i> Problem & Goal</h4>
+                <h4><i class="fas fa-bullseye"></i> Problem &amp; Goal</h4>
                 <p id="modalProblem"></p>
             </div>
             <div class="modal-section">
-                <h4><i class="fas fa-lightbulb"></i> Solution & Features</h4>
+                <h4><i class="fas fa-lightbulb"></i> Solution &amp; Features</h4>
                 <ul id="modalFeatures"></ul>
             </div>
             <div class="modal-section">
@@ -701,6 +829,20 @@
                 const icon = hamburger.querySelector('i');
                 icon.classList.toggle('fa-bars');
                 icon.classList.toggle('fa-times');
+            });
+        }
+
+        // Filter live vs academic groups
+        function filterProjects(group, btnEl) {
+            document.querySelectorAll('.filter-tab').forEach(btn => btn.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            document.querySelectorAll('.project-group').forEach(section => {
+                if (group === 'all' || section.getAttribute('data-group') === group) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
             });
         }
 
